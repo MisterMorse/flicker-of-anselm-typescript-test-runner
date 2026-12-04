@@ -1,3 +1,14 @@
-/node_modules
-/dist
-/.idea
+# Dependencies
+node_modules/
+
+# Build & typecheck outputs
+dist/
+*.tsbuildinfo
+
+# Local npm pack tarballs
+*.tgz
+
+# Environment & test artifacts
+.env
+.env.*
+coverage/
