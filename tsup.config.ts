@@ -1,7 +1,7 @@
 import { defineConfig } from "tsup";
 
 
-// Narrow to ESM only because my target is greater than 20 and every distribution supports that file and it cuts my file size in half 
+// Narrow to ESM only because my target is greater than 20 and every distribution supports that file and it cuts my file size in half
 export default defineConfig({
     entry: ["src/index.ts", "src/cli.ts"],
     format: ["esm"],       // Simplifies output to pure ESM (matches "type": "module")
