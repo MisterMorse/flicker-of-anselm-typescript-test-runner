@@ -11,4 +11,3 @@ dist/
 # Environment & test artifacts
 .env
 .env.*
-coverage/
