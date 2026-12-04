@@ -11,3 +11,6 @@ dist/
 # Environment & test artifacts
 .env
 .env.*
+
+# IDE fluff
+/.idea
