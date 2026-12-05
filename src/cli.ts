@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 import { createInterface } from "node:readline/promises";
 import { parseArgs } from "node:util";
+
 import { routines, type RoutineName } from "./registry.js";
 
+process.loadEnvFile();
+
 async function promptForRoutine(available: RoutineName[]): Promise<RoutineName> {
-    // Fail fast in non-interactive CI environments (like GitHub Actions)
+    // Fail fast in non-interactive environments (like GitHub Actions).
     if (!process.stdin.isTTY) {
         console.error(
-            `Missing <routine> in non-interactive shell.\nAvailable routines: ${available.join(", ")}`
+            `Missing <routine> in non-interactive shell.\nAvailable routines: ${ available.join(", ") }`
         );
         process.exit(1);
     }
@@ -19,7 +22,7 @@ async function promptForRoutine(available: RoutineName[]): Promise<RoutineName> 
 
     console.log("\nAvailable routines:");
     available.forEach((name, index) => {
-        console.log(`  ${index + 1}) ${name}`);
+        console.log(`  ${ index + 1 }) ${ name }`);
     });
 
     try {
@@ -37,7 +40,7 @@ async function promptForRoutine(available: RoutineName[]): Promise<RoutineName> 
             return trimmed as RoutineName;
         }
 
-        console.error(`Invalid selection: "${trimmed}"`);
+        console.error(`Invalid selection: "${ trimmed }"`);
         process.exit(1);
     } finally {
         rl.close();
@@ -62,7 +65,7 @@ async function main() {
         routineName = await promptForRoutine(available);
     } else if (!(routineName in routines)) {
         console.error(
-            `Unknown routine "${routineName}".\nAvailable routines: ${available.join(", ")}`
+            `Unknown routine "${ routineName }".\nAvailable routines: ${ available.join(", ") }`
         );
         process.exit(1);
     }

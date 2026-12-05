@@ -1,5 +1,4 @@
 import type { AsyncRoutine } from "../types.js";
-// import { postMetrics } from "../utils/postMetrics.js";
 
 interface PsiCategory {
     score: number | null;
@@ -19,11 +18,10 @@ interface PsiResponse {
 export const runLighthouseRoutine: AsyncRoutine = async (ctx) => {
     const start = Date.now();
     if (!ctx.targetUrl) {
-        throw new Error("Lighthouse routine requires --url <targetUrl> or LIGHTHOUSE_TARGET_URL");
+        throw new Error("Lighthouse routine requires --url <targetUrl> or LIGHTHOUSE_TARGET_URL.");
     }
 
-    // 1. Use the full PageSpeed Insights v5 endpoint path
-    const apiUrl = new URL("https://pagespeedonline.googleapis.com/pagespeedonline/v5/runPagespeed");
+    const apiUrl = new URL(process.env.PSI_API_URL ?? "");
     apiUrl.searchParams.set("url", ctx.targetUrl);
     for (const category of ["performance", "accessibility", "best-practices", "seo"]) {
         apiUrl.searchParams.append("category", category);
