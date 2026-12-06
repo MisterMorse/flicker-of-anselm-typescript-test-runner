@@ -75,9 +75,16 @@ async function main() {
         endpoint: values.endpoint ?? process.env.METRICS_API_URL,
         token: process.env.METRICS_API_TOKEN,
         dryRun: values["dry-run"] ?? false,
-        targetUrl: values.url ?? process.env.LIGHTHOUSE_TARGET_URL,
+        targetUrl: values.url,
         psiApiKey: process.env.PSI_API_KEY,
     });
+
+    console.log("===Values=========");
+    console.log(JSON.stringify(values, null, 2));
+    console.log("==================");
+    console.log("===Positionals=========");
+    console.log(JSON.stringify(positionals, null, 2));
+    console.log("=======================");
 
     if (values["dry-run"]) {
         console.log(JSON.stringify(result, null, 2));
