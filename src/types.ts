@@ -1,9 +1,9 @@
 export interface RoutineContext {
     cwd: string;
+    targetUrl: string;
+    dryRun: boolean;
     endpoint?: string | undefined;
     token?: string | undefined;
-    dryRun: boolean;
-    targetUrl?: string | undefined;
     psiApiKey?: string | undefined;
 }
 
