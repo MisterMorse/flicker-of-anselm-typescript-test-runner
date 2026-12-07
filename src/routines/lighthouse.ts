@@ -18,7 +18,7 @@ interface PsiResponse {
 export const runLighthouseRoutine: AsyncRoutine = async (ctx) => {
     const start = Date.now();
     if (!ctx.targetUrl) {
-        throw new Error("Lighthouse routine requires --url <targetUrl> or PSI_API_URL.");
+        throw new Error("Lighthouse routine requires --url <targetUrl>.");
     }
 
     const apiUrl = new URL(process.env.PSI_API_URL ?? "");
@@ -32,7 +32,7 @@ export const runLighthouseRoutine: AsyncRoutine = async (ctx) => {
 
     const res = await fetch(apiUrl);
     if (!res.ok) {
-        throw new Error(`PageSpeed Insights API failed: ${res.status} ${res.statusText}`);
+        throw new Error(`PageSpeed Insights API failed: ${ res.status } ${ res.statusText }`);
     }
 
     const data = (await res.json()) as PsiResponse;
@@ -51,7 +51,7 @@ export const runLighthouseRoutine: AsyncRoutine = async (ctx) => {
     return {
         routine: "lighthouse",
         passed: true,
-        durationMs: Date.now() - start, // 3. Subtract `start` for elapsed ms
+        durationMs: Date.now() - start,
         payload,
     };
 };
