@@ -22,7 +22,7 @@ async function promptForRoutine(available: RoutineName[]): Promise<RoutineName> 
 
     console.log("\nAvailable routines:");
     available.forEach((name, index) => {
-        console.log(`  ${ index + 1 }) ${ name }`);
+        console.log(`  ${ index + 1 } ${ name }`);
     });
 
     try {
@@ -72,19 +72,19 @@ async function main() {
 
     const result = await routines[routineName]({
         cwd: values.cwd ?? process.cwd(),
-        endpoint: values.endpoint ?? process.env.METRICS_API_URL,
+        endpoint: process.env.METRICS_API_URL,
         token: process.env.METRICS_API_TOKEN,
         dryRun: values["dry-run"] ?? false,
         targetUrl: values.url,
         psiApiKey: process.env.PSI_API_KEY,
     });
 
-    console.log("===Values=========");
+    console.log("===Values============");
     console.log(JSON.stringify(values, null, 2));
-    console.log("==================");
-    console.log("===Positionals=========");
+    console.log("===Values============");
+    console.log("===Positionals============");
     console.log(JSON.stringify(positionals, null, 2));
-    console.log("=======================");
+    console.log("===Positionals============");
 
     if (values["dry-run"]) {
         console.log(JSON.stringify(result, null, 2));
