@@ -18,7 +18,7 @@ interface PsiResponse {
 export const runLighthouseRoutine: AsyncRoutine = async (ctx) => {
     const start = Date.now();
     if (!ctx.targetUrl) {
-        throw new Error("Lighthouse routine requires --url <targetUrl>.");
+        throw new Error("Lighthouse routine requires --targetUrl <url>.");
     }
 
     const apiUrl = new URL(process.env.PSI_API_URL ?? "");
@@ -41,7 +41,7 @@ export const runLighthouseRoutine: AsyncRoutine = async (ctx) => {
 
     const payload = {
         metric: "lighthouse",
-        url: ctx.targetUrl,
+        targetUrl: ctx.targetUrl,
         performance: toPct(cats?.performance?.score),
         accessibility: toPct(cats?.accessibility?.score),
         bestPractices: toPct(cats?.["best-practices"]?.score),

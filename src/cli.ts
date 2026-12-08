@@ -51,10 +51,11 @@ async function main() {
     const { values, positionals } = parseArgs({
         allowPositionals: true,
         options: {
-            endpoint: { type: "string", short: "e" },
-            "dry-run": { type: "boolean", default: false },
             cwd: { type: "string" },
-            url: { type: "string", short: "u" },
+            targetUrl: { type: "string", short: "t" },
+            "dry-run": { type: "boolean", default: false },
+            metricsApiUrl: { type: "string", short: "u" },
+            metricsApiKey: { type: "string", short: "k" },
         },
     });
 
@@ -72,10 +73,10 @@ async function main() {
 
     const result = await routines[routineName]({
         cwd: values.cwd ?? process.cwd(),
-        endpoint: process.env.METRICS_API_URL,
-        token: process.env.METRICS_API_TOKEN,
+        targetUrl: values.targetUrl,
         dryRun: values["dry-run"] ?? false,
-        targetUrl: values.url,
+        metricsApiUrl: process.env.METRICS_API_URL,
+        metricsApiKey: process.env.METRICS_API_KEY,
         psiApiKey: process.env.PSI_API_KEY,
     });
 
