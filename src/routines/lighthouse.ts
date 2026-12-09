@@ -18,19 +18,19 @@ interface PsiResponse {
 export const runLighthouseRoutine: AsyncRoutine = async (ctx) => {
     const start = Date.now();
     if (!ctx.targetUrl) {
-        throw new Error("Lighthouse routine requires --targetUrl <url>.");
+        throw new Error("Lighthouse routine requires --targetUrl <targetUrl>.");
     }
 
-    const apiUrl = new URL(process.env.PSI_API_URL ?? "");
-    apiUrl.searchParams.set("url", ctx.targetUrl);
+    const psiApiUrl = new URL(process.env.PSI_API_URL ?? "");
+    psiApiUrl.searchParams.set("url", ctx.targetUrl);
     for (const category of ["performance", "accessibility", "best-practices", "seo"]) {
-        apiUrl.searchParams.append("category", category);
+        psiApiUrl.searchParams.append("category", category);
     }
     if (ctx.psiApiKey) {
-        apiUrl.searchParams.set("key", ctx.psiApiKey);
+        psiApiUrl.searchParams.set("key", ctx.psiApiKey);
     }
 
-    const res = await fetch(apiUrl);
+    const res = await fetch(psiApiUrl);
     if (!res.ok) {
         throw new Error(`PageSpeed Insights API failed: ${ res.status } ${ res.statusText }`);
     }
