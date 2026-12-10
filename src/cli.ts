@@ -52,10 +52,11 @@ async function main() {
         allowPositionals: true,
         options: {
             cwd: { type: "string" },
-            targetUrl: { type: "string", short: "t" },
             "dry-run": { type: "boolean", default: false },
             metricsApiUrl: { type: "string", short: "u" },
             metricsApiKey: { type: "string", short: "k" },
+            targetUrl: { type: "string", short: "t" },
+            psiApiKey: { type: "string", short: "p" },
         },
     });
 
@@ -73,10 +74,10 @@ async function main() {
 
     const result = await routines[routineName]({
         cwd: values.cwd ?? process.cwd(),
-        targetUrl: values.targetUrl,
         dryRun: values["dry-run"] ?? false,
         metricsApiUrl: process.env.METRICS_API_URL,
         metricsApiKey: process.env.METRICS_API_KEY,
+        targetUrl: values.targetUrl,
         psiApiKey: process.env.PSI_API_KEY,
     });
 

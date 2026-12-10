@@ -20,8 +20,11 @@ export const runLighthouseRoutine: AsyncRoutine = async (ctx) => {
     if (!ctx.targetUrl) {
         throw new Error("Lighthouse routine requires --targetUrl <targetUrl>.");
     }
+    if (!process.env.PSI_API_URL) {
+        throw new Error("Lighthouse routine requires PSI_API_URL.");
+    }
 
-    const psiApiUrl = new URL(process.env.PSI_API_URL ?? "");
+    const psiApiUrl = new URL(process.env.PSI_API_URL);
     psiApiUrl.searchParams.set("url", ctx.targetUrl);
     for (const category of ["performance", "accessibility", "best-practices", "seo"]) {
         psiApiUrl.searchParams.append("category", category);
